@@ -1,2 +1,0 @@
-const {getStore}=require('@netlify/blobs');
-exports.handler=async()=>{try{const id=crypto.randomUUID();const store=getStore('dw-google-auth');await store.setJSON('session:'+id,{status:'pending',createdAt:Date.now()});return{statusCode:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify({sessionId:id})};}catch(e){return{statusCode:500,body:JSON.stringify({error:'session_create_failed'})}}};
