@@ -1,1 +1,2 @@
-
+const {getStore}=require('@netlify/blobs');
+exports.handler=async(event)=>{try{const id=event.queryStringParameters?.id;if(!id||!/^[0-9a-f-]{36}$/i.test(id))return{statusCode:400,body:'{}'};const store=getStore('dw-google-auth');const s=await store.get('session:'+id,{type:'json'});if(!s)return{statusCode:404,headers:{'Cache-Control':'no-store'},body:JSON.stringify({status:'expired'})};if(Date.now()-s.createdAt>10*60*1000)return{statusCode:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify({status:'expired'})};return{statusCode:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(s)};}catch(e){return{statusCode:500,body:'{}'}}};
